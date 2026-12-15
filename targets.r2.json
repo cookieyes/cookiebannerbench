@@ -1,0 +1,178 @@
+{
+  "baseline": {
+    "url": "https://consentbench-baseline-henna.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "baseline-astro": {
+    "url": "https://consentbench-baseline-astro.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "baseline-nuxt": {
+    "url": "https://consentbench-baseline-nuxt.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "baseline-svelte": {
+    "url": "https://consentbench-baseline-svelte.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "baseline-sveltekit": {
+    "url": "https://consentbench-baseline-sveltekit.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "baseline-vanilla": {
+    "url": "https://consentbench-baseline-vanilla.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "baseline-vue": {
+    "url": "https://consentbench-baseline-vue.vercel.app",
+    "version": "n/a",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "c15t-nextjs": {
+    "url": "https://consentbench-c15t-nextjs-r2.vercel.app",
+    "version": "@c15t/nextjs@3.3.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "c15t-nextjs-offline": {
+    "url": "https://consentbench-c15t-nextjs-offline-r2.vercel.app",
+    "version": "@c15t/nextjs@3.3.0 (offline)",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "c15t-react": {
+    "url": "https://consentbench-c15t-react-r2.vercel.app",
+    "version": "@c15t/react@3.3.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "c15t-react-offline": {
+    "url": "https://consentbench-c15t-react-offline-r2.vercel.app",
+    "version": "@c15t/react@3.3.0 (offline)",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookie-control": {
+    "url": "https://consentbench-with-cookie-control.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z",
+    "note": "domain-licensed: new domain not registered with Civic"
+  },
+  "cookieyes-astro": {
+    "url": "https://consentbench-cookieyes-astro.vercel.app",
+    "version": "@cookieyes/astro@0.1.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-cdn": {
+    "url": "https://consentbench-with-cookie-yes.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "cookieyes-core": {
+    "url": "https://consentbench-cookieyes-core-r2.vercel.app",
+    "version": "@cookieyes/core@0.15.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-nextjs": {
+    "url": "https://consentbench-cookieyes-nextjs-r2.vercel.app",
+    "version": "@cookieyes/nextjs@0.10.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-nextjs-no-critical-css": {
+    "url": "https://consentbench-cookieyes-nextjs-no-cr-rouge.vercel.app",
+    "version": "@cookieyes/nextjs@0.10.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-nuxt": {
+    "url": "https://consentbench-cookieyes-nuxt.vercel.app",
+    "version": "@cookieyes/nuxt@0.2.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-react": {
+    "url": "https://consentbench-cookieyes-react-r2.vercel.app",
+    "version": "@cookieyes/react@0.16.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-svelte": {
+    "url": "https://consentbench-cookieyes-svelte.vercel.app",
+    "version": "@cookieyes/svelte@0.2.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-sveltekit": {
+    "url": "https://consentbench-cookieyes-sveltekit.vercel.app",
+    "version": "@cookieyes/sveltekit@0.2.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-vanilla": {
+    "url": "https://consentbench-cookieyes-vanilla.vercel.app",
+    "version": "@cookieyes/vanilla@0.3.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-vanilla-shell": {
+    "url": "https://consentbench-cookieyes-vanilla-shel.vercel.app",
+    "version": "@cookieyes/vanilla@0.3.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "cookieyes-vue": {
+    "url": "https://consentbench-cookieyes-vue.vercel.app",
+    "version": "@cookieyes/vue@0.2.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "didomi": {
+    "url": "https://consentbench-didomi.vercel.app",
+    "version": "@didomi/react@1.11.0",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "enzuzo": {
+    "url": "https://consentbench-enzuzo.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "iubenda": {
+    "url": "https://consentbench-iubenda.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "ketch": {
+    "url": "https://consentbench-ketch.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "matched-c15t": {
+    "url": "https://consentbench-matched-c15t-r2.vercel.app",
+    "version": "@c15t/nextjs@3.3.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "matched-c15t-backend": {
+    "url": "https://consentbench-matched-c15t-backend-r.vercel.app",
+    "version": "@c15t/nextjs@3.3.0",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "matched-cookieyes": {
+    "url": "https://consentbench-matched-cookieyes-r2.vercel.app",
+    "version": "@cookieyes/nextjs@0.10.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "matched-cookieyes-backend": {
+    "url": "https://consentbench-matched-cookieyes-back-six.vercel.app",
+    "version": "@cookieyes/nextjs@0.10.1",
+    "deployedAt": "2026-12-15T06:35:09Z"
+  },
+  "onetrust": {
+    "url": "https://consentbench-onetrust.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "osano": {
+    "url": "https://consentbench-osano.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  },
+  "usercentrics": {
+    "url": "https://consentbench-usercentrics.vercel.app",
+    "version": "cdn",
+    "deployedAt": "2026-09-15T06:24:28Z"
+  }
+}

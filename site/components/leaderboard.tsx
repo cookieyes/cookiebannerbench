@@ -2,7 +2,9 @@ import { Mark, ScoreChip, Value } from "@/components/ui";
 import { detailHref, LEADERBOARD_SLICE } from "@/lib/config";
 import { formatMetric, type Unit } from "@/lib/metrics";
 import { MODEL_LABEL } from "@/lib/models";
-import type { Row, Slice } from "@/lib/ranking";
+import type { Tab } from "@/lib/page-data";
+import { frameworkLabel } from "@/lib/published";
+import type { Group, Row, Slice } from "@/lib/ranking";
 import { INPUTS, roundScore } from "@/lib/scoring";
 
 /* ── Columns ──────────────────────────────────────────────────────────────
@@ -513,15 +515,71 @@ export function Results({
   );
 }
 
+/**
+ * The tabs over the leaderboard, one page each. A tab is a link, not a script:
+ * each framework's leaderboard is its own exported page, so it works, and can
+ * be linked to, without JavaScript. The fragment the anchor names keeps the
+ * reader at the leaderboard rather than back at the top of the page.
+ */
+function Tabs({ tabs, group }: { tabs: Tab[]; group: Group }) {
+  if (tabs.length < 2) return null;
+  return (
+    <nav className="board-tabs" aria-label="Framework">
+      {tabs.map((t) => (
+        <a
+          key={t.href}
+          href={`${t.href}#leaderboard`}
+          aria-current={t.group === group ? "page" : undefined}
+        >
+          {t.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+/**
+ * What the tab's installations are compared with, stated where the comparison
+ * is read. Scores compare within a tab, never across: each framework's own
+ * start-up cost is taken out against its own page first, and those differ.
+ */
+function Scope({ group, rows }: { group: Group; rows: Row[] }) {
+  if (!group)
+    return (
+      <p className="board-scope t-body-sm secondary">
+        Every installation on this tab runs on the same Next.js page and is scored against that page
+        with no consent tool.
+      </p>
+    );
+  const name = frameworkLabel(group);
+  // Read off the rows, so the line goes as soon as a run measures another vendor here.
+  const vendors = new Set(rows.filter((r) => !r.control).map((r) => r.label));
+  const only = vendors.size === 1 ? [...vendors][0] : null;
+  return (
+    <p className="board-scope t-body-sm secondary">
+      Every installation on this tab runs on the same {name} page and is scored against that page
+      with no consent tool. Compare scores within a tab, not across tabs.{" "}
+      <a href="/methodology/#frameworks">Why</a>.
+      {only
+        ? ` ${only} is the only vendor measured on ${name} in this run so far; a vendor missing here is a gap in this benchmark, not a verdict on that vendor.`
+        : null}
+    </p>
+  );
+}
+
 /* ── The leaderboard section ─────────────────────────────────────────────── */
 export function Leaderboard({
   slices,
   profiles,
   runId,
+  tabs = [],
+  group = null,
 }: {
   slices: Record<string, Row[]>;
   profiles: string[];
   runId: string;
+  tabs?: Tab[];
+  group?: Group;
 }) {
   const defaultKey = `${LEADERBOARD_SLICE.profile}|${LEADERBOARD_SLICE.cache}|${LEADERBOARD_SLICE.percentile}`;
   const rows = slices[defaultKey] ?? [];
@@ -530,9 +588,12 @@ export function Leaderboard({
       className="leaderboard region"
       aria-label="Leaderboard"
       data-run={runId}
+      data-group={group ?? undefined}
       data-cols="auto"
       id="leaderboard"
     >
+      <Tabs tabs={tabs} group={group} />
+      <Scope group={group} rows={rows} />
       <noscript>
         <p className="notice t-body-sm" style={{ marginTop: "var(--space-3)" }}>
           Showing {LEADERBOARD_SLICE.profile.replace("-", " ")}, {LEADERBOARD_SLICE.cache} cache,{" "}

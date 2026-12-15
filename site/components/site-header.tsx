@@ -4,7 +4,6 @@ import { formatStars, githubStars } from "@/lib/github";
 
 const NAV = [
   { href: "/", label: "Leaderboard" },
-  { href: "/frameworks/", label: "Frameworks" },
   { href: "/methodology/", label: "How we test" },
   { href: "/about/", label: "About" },
 ];

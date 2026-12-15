@@ -1,9 +1,10 @@
 import { renderToReadableStream } from "react-dom/server.edge";
 import { Results } from "@/components/leaderboard";
-import { runIds } from "@/data/source";
+import { loadRun, publishedRunId, runIds } from "@/data/source";
 import { LEADERBOARD_SLICE } from "@/lib/config";
-import { leaderboardData } from "@/lib/page-data";
-import type { Slice } from "@/lib/ranking";
+import { frameworksIn, leaderboardData } from "@/lib/page-data";
+import type { Framework } from "@/lib/published";
+import type { Group, Slice } from "@/lib/ranking";
 
 /**
  * Leaderboard condition fragments: /slices/<run>/<profile>_<cache>_<percentile>.html
@@ -13,20 +14,35 @@ import type { Slice } from "@/lib/ranking";
  * so that switching profile / cache / percentile is one fetch and one
  * `replaceWith` in enhance.js — no client-side templating, and nothing inert
  * inflating the page. Namespaced by run because the run-history pages render
- * the leaderboard for earlier runs.
+ * the leaderboard for earlier runs. A framework tab's fragments carry the
+ * framework before a "--" (/slices/<run>/vue--throttled-mobile_cold_p75.html);
+ * only the published run has framework tabs.
  */
 
 export const dynamic = "force-static";
 
 const DEFAULT_KEY = `${LEADERBOARD_SLICE.profile}|${LEADERBOARD_SLICE.cache}|${LEADERBOARD_SLICE.percentile}`;
-const toFile = (key: string) => `${key.replaceAll("|", "_")}.html`;
-const fromFile = (file: string) => file.replace(/\.html$/, "").replaceAll("_", "|");
+const toFile = (key: string, group: Group) =>
+  `${group ? `${group}--` : ""}${key.replaceAll("|", "_")}.html`;
+function fromFile(file: string): { key: string; group: Group } {
+  const name = file.replace(/\.html$/, "");
+  const [group, rest] = name.includes("--") ? name.split("--") : [null, name];
+  return { key: (rest ?? "").replaceAll("_", "|"), group: (group as Framework | null) ?? null };
+}
+
+/** The groups a run has fragments for: the main leaderboard always, framework tabs on the published run. */
+const groupsFor = (run: string): Group[] => [
+  null,
+  ...(run === publishedRunId() ? frameworksIn(loadRun(run)) : []),
+];
 
 export function generateStaticParams() {
   return runIds().flatMap((run) =>
-    Object.keys(leaderboardData(run).slices)
-      .filter((key) => key !== DEFAULT_KEY)
-      .map((key) => ({ run, slice: toFile(key) })),
+    groupsFor(run).flatMap((group) =>
+      Object.keys(leaderboardData(run, group).slices)
+        .filter((key) => key !== DEFAULT_KEY)
+        .map((key) => ({ run, slice: toFile(key, group) })),
+    ),
   );
 }
 
@@ -35,8 +51,9 @@ export async function GET(
   { params }: { params: Promise<{ run: string; slice: string }> },
 ) {
   const { run, slice } = await params;
-  const key = fromFile(slice);
-  const { run: manifest, slices } = leaderboardData(run);
+  const { key, group } = fromFile(slice);
+  if (!groupsFor(run).includes(group)) return new Response("Not found", { status: 404 });
+  const { run: manifest, slices } = leaderboardData(run, group);
   const rows = slices[key];
   if (!rows || key === DEFAULT_KEY) return new Response("Not found", { status: 404 });
   const [profile = "", cache = "", percentile = "p75"] = key.split("|");

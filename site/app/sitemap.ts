@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { loadHistory, loadRun } from "@/data/source";
 import { detailHref, LEGAL, SITE_URL } from "@/lib/config";
+import { frameworksIn, tabHref } from "@/lib/page-data";
 import { PUBLISHED } from "@/lib/published";
 import { ANCHORS_FIXED } from "@/lib/scoring";
 export const dynamic = "force-static";
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     at("/", run.finishedAt),
-    at("/frameworks/", run.finishedAt),
+    ...frameworksIn(run).map((f) => at(tabHref(f), run.finishedAt)),
     at("/methodology/", latest(ANCHORS_FIXED, run.finishedAt)),
     at("/about/"),
     at("/runs/", run.finishedAt),

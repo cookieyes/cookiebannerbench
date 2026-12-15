@@ -8,6 +8,7 @@ import { DEFAULT_SLICE, detailHref, LEADERBOARD_SLICE, profileLabel } from "@/li
 import { detailData, detailTitle } from "@/lib/detail";
 import { formatDate, formatMetric } from "@/lib/metrics";
 import { MODEL_LABEL } from "@/lib/models";
+import { tabHref } from "@/lib/page-data";
 import { frameworkLabel } from "@/lib/published";
 import type { Row } from "@/lib/ranking";
 import { BAND_WORD, roundScore } from "@/lib/scoring";
@@ -216,14 +217,11 @@ export function DetailPage({
       ? "Not scored"
       : `${scores.provisional ? "Provisional" : BAND_WORD[band ?? "fair"]}${spread ? ` · ${spread}` : ""}`;
   const loadCount = row.n ?? run.iterations;
-  // Back to where this installation is compared: the leaderboard on the profile
-  // this page shows, or its framework's section of the framework page.
-  const leaderboardHref = entry.framework
-    ? `/frameworks/#${entry.framework}`
-    : profile === LEADERBOARD_SLICE.profile
-      ? "/"
-      : `/?profile=${encodeURIComponent(profile)}`;
-  const backLabel = entry.framework ? "Frameworks" : "Leaderboard";
+  // Back to the leaderboard tab this installation is ranked on, on the profile this page shows.
+  const tab = tabHref(entry.framework ?? null);
+  const leaderboardHref =
+    profile === LEADERBOARD_SLICE.profile ? tab : `${tab}?profile=${encodeURIComponent(profile)}`;
+  const backLabel = "Leaderboard";
   const field = entry.framework
     ? `installations tested on ${frameworkLabel(entry.framework)}`
     : "tested installations";
@@ -258,9 +256,7 @@ export function DetailPage({
         />
         <JsonLd
           data={breadcrumbLd([
-            entry.framework
-              ? { name: "Frameworks", path: "/frameworks/" }
-              : { name: "Leaderboard", path: "/" },
+            { name: "Leaderboard", path: tabHref(entry.framework ?? null) },
             { name: row.package ?? row.label, path: detailHref(app, profile) },
           ])}
         />

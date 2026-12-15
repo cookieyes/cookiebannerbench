@@ -299,7 +299,8 @@ export default function Methodology() {
               Scores do not compare across frameworks. Taking the control out removes a
               framework&rsquo;s own start-up cost, not the way it renders: a single-page app cannot
               show a banner before it has mounted, while a server-rendered or static page can carry
-              it in the first HTML. See <a href="/frameworks/">results by framework</a>.
+              it in the first HTML. Each framework has its own tab on the{" "}
+              <a href="/#leaderboard">leaderboard</a>.
             </p>
           </section>
 

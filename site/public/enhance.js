@@ -317,7 +317,9 @@ const enhance = () => {
       current.setAttribute("aria-busy", "true");
       // The clean, trailing-slash URL: hosts such as Vercel serve an exported
       // `<key>.html` there and answer the `.html` path itself with a 404.
-      fetch(`/slices/${board.dataset.run}/${key.replaceAll("|", "_")}/`)
+      // A framework tab's fragments carry its framework before a "--".
+      const group = board.dataset.group ? `${board.dataset.group}--` : "";
+      fetch(`/slices/${board.dataset.run}/${group}${key.replaceAll("|", "_")}/`)
         .then((response) => {
           if (!response.ok) throw new Error(String(response.status));
           return response.text();

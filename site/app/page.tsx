@@ -4,7 +4,7 @@ import { Leaderboard } from "@/components/leaderboard";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { LEADERBOARD_SLICE } from "@/lib/config";
-import { leaderboardData } from "@/lib/page-data";
+import { leaderboardData, leaderboardTabs } from "@/lib/page-data";
 import { pageMetadata } from "@/lib/page-metadata";
 import { benchmarkDatasetLd, itemListLd, siteLd } from "@/lib/structured-data";
 
@@ -57,7 +57,12 @@ export default function Home() {
           </p>
         </section>
 
-        <Leaderboard slices={slices} profiles={run.profiles} runId={run.runId} />
+        <Leaderboard
+          slices={slices}
+          profiles={run.profiles}
+          runId={run.runId}
+          tabs={leaderboardTabs(run)}
+        />
       </main>
       <SiteFooter />
     </>

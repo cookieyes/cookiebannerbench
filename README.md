@@ -28,8 +28,9 @@ results/<runId>/run.json every recorded run, committed
 site/                    the published site, built from results/ and nothing else
 ```
 
-Each app carries a `cookiebannerbench.json` naming its banner selectors. That
-file is the only per-app knowledge the harness has.
+Each app carries a `cookiebannerbench.json` naming its banner selectors, and,
+for an app outside the shared Next.js page, the no-SDK control it is scored
+against. That file is the only per-app knowledge the harness has.
 
 `results/` is committed on purpose. The site is built from it, so every number
 on a page can be traced to the load that produced it, and an old run is kept
@@ -88,6 +89,16 @@ anchor:
 
 `sub = 100 × (1 − min(cost, ceiling) / ceiling)`, combined by weight over the
 categories that were measured. Bands are Good ≥ 80, Fair 60–79, Poor below 60.
+
+Every "beyond the control" figure is measured against a no-SDK page on the same
+framework. Most installations run in the shared Next.js page and use its
+control, `apps/baseline`. A package for another framework (Nuxt, Vue, Svelte,
+SvelteKit, Astro, or a plain page for `@cookieyes/vanilla`) cannot, so its app
+names a twin page with no consent tool in the `control` field of its
+`cookiebannerbench.json`, and is scored against that twin. Otherwise the
+framework's own runtime would be charged to the banner. The run records which
+control each app used. `run` refuses to measure an app without its control,
+and a row whose control is missing from a run is left unscored.
 
 Nothing missing is counted as zero. Where an input could not be measured the
 weight is renormalised over the rest and the row is marked provisional. Where no

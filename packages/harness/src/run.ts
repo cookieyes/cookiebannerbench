@@ -50,6 +50,7 @@ export async function run(options: RunOptions): Promise<RunManifest> {
     label: app.label,
     url: target.url,
     version: target.version,
+    ...(app.control === undefined ? {} : { control: app.control }),
   }));
 
   /**

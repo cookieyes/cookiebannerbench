@@ -1,0 +1,8 @@
+{
+  "name": "baseline-svelte",
+  "label": "Baseline (no SDK, Svelte)",
+  "vendor": "none",
+  "bannerSelectors": [],
+  "serviceHosts": [],
+  "tags": ["control"]
+}

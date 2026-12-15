@@ -78,17 +78,41 @@ function baseRows(run: RunManifest, slice: Slice) {
 }
 
 /**
+ * The control a row is scored against. An app that cannot run in the shared
+ * page names its own (a Nuxt install is compared with a Nuxt page that has no
+ * consent tool), and the run records that. Every other app gets the default:
+ * the control no app names, which is the shared page's. A named control the
+ * run did not carry gives no control, and the row stays unscored rather than
+ * being scored against the wrong page.
+ */
+export function controlFor<R extends { app: string; control: boolean }>(
+  run: RunManifest,
+  rows: readonly R[],
+  app: string,
+): R | undefined {
+  const named = run.apps.find((a) => a.name === app)?.control;
+  if (named !== undefined) return rows.find((r) => r.control && r.app === named);
+  const claimed = new Set(run.apps.flatMap((a) => (a.control ? [a.control] : [])));
+  return rows.find((r) => r.control && !claimed.has(r.app)) ?? rows.find((r) => r.control);
+}
+
+/**
  * Rows for one condition, scored against that condition's control, sorted by
  * score. The control sorts last and unranked; an unscored installation sorts
  * after every scored one — never as a zero.
  */
 export function buildRows(run: RunManifest, slice: Slice, previous?: RunManifest): Row[] {
   const base = baseRows(run, slice);
-  const control = base.find((r) => r.control);
   const method = methodForRun(run.startedAt);
   const scored = base.map((row) => ({
     ...row,
-    scores: scoreInstallation(row.values, row.intervals, control?.values, row.control, method),
+    scores: scoreInstallation(
+      row.values,
+      row.intervals,
+      controlFor(run, base, row.app)?.values,
+      row.control,
+      method,
+    ),
   }));
   // A change is only shown between two runs scored under the same method: a
   // difference across a method change would measure the method, not the provider.

@@ -1,3 +1,4 @@
+import { withConsentManifest } from "@c15t/nextjs/build";
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
@@ -7,4 +8,6 @@ const config: NextConfig = {
   poweredByHeader: false,
 };
 
-export default config;
+// c15t v3's documented Next.js setup: the build downloads the policy and finds
+// c15t.config.ts, so the server never fetches it at request time.
+export default withConsentManifest(config);

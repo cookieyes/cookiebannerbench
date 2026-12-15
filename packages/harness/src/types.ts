@@ -102,6 +102,14 @@ export interface AppConfig {
   serviceHosts: string[];
   /** Free-form tags, e.g. `matched`, `cdn`, `headless`. */
   tags: string[];
+  /**
+   * The no-SDK app this one is scored against, for an app that cannot run in
+   * the shared page: a Nuxt or SvelteKit install is compared with a Nuxt or
+   * SvelteKit page that has no consent tool, so the framework's own cost is
+   * not charged to the banner. Absent means the default control. Must name an
+   * app tagged `control`.
+   */
+  control?: string;
 }
 
 /** Where a given app is deployed. */
@@ -145,7 +153,8 @@ export interface RunManifest {
   finishedAt: string;
   iterations: number;
   profiles: string[];
-  apps: { name: string; label: string; url: string; version: string }[];
+  /** `control` is recorded only for an app that names its own; see AppConfig. */
+  apps: { name: string; label: string; url: string; version: string; control?: string }[];
   /** False while the grid is still running, or if it stopped early. */
   complete?: boolean;
   /** Present only when at least one app-iteration failed. */

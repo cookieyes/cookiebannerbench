@@ -70,6 +70,8 @@ const runApp = z.object({
   label: z.string().min(1),
   url: z.string().url(),
   version: z.string(),
+  /** The no-SDK app this one is scored against, when it is not the default. */
+  control: z.string().min(1).optional(),
 });
 
 export const runManifestSchema = z.object({

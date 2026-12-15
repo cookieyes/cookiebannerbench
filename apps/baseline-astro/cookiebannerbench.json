@@ -1,0 +1,8 @@
+{
+  "name": "baseline-astro",
+  "label": "Baseline (no SDK, Astro)",
+  "vendor": "none",
+  "bannerSelectors": [],
+  "serviceHosts": [],
+  "tags": ["control"]
+}

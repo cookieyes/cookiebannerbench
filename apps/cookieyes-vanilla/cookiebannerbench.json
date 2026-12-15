@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-vanilla",
+  "label": "CookieYes (@cookieyes/vanilla)",
+  "vendor": "cookieyes",
+  "bannerSelectors": ["[data-cky-banner]", ".cy-banner"],
+  "serviceHosts": [],
+  "tags": ["npm", "offline"],
+  "control": "baseline-vanilla"
+}

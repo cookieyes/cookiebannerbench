@@ -1,0 +1,8 @@
+{
+  "name": "baseline-nuxt",
+  "label": "Baseline (no SDK, Nuxt)",
+  "vendor": "none",
+  "bannerSelectors": [],
+  "serviceHosts": [],
+  "tags": ["control"]
+}

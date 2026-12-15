@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-nuxt",
+  "label": "CookieYes (@cookieyes/nuxt)",
+  "vendor": "cookieyes",
+  "bannerSelectors": ["[data-cky-banner]", ".cy-banner"],
+  "serviceHosts": [],
+  "tags": ["npm", "offline"],
+  "control": "baseline-nuxt"
+}

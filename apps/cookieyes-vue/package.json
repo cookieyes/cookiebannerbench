@@ -1,0 +1,23 @@
+{
+  "name": "@cookiebannerbench/app-cookieyes-vue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --port 3024 --strictPort",
+    "start": "vite preview --port 3024 --strictPort"
+  },
+  "dependencies": {
+    "@cookieyes/vue": "0.2.0",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.1.1",
+    "vite": "8.4.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

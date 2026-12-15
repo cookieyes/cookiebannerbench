@@ -5,7 +5,7 @@ import { DEFAULT_SLICE, detailHref, profileLabel, SITE_URL } from "@/lib/config"
 import { formatDate, formatMetric } from "@/lib/metrics";
 import { pageMetadata } from "@/lib/page-metadata";
 import { installName, publishedTarget } from "@/lib/published";
-import { availableSlices, buildRows, type Row } from "@/lib/ranking";
+import { availableSlices, buildRows, controlFor, type Row } from "@/lib/ranking";
 import { BAND_WORD, roundScore } from "@/lib/scoring";
 
 export function detailData(app: string, profile: string = DEFAULT_SLICE.profile) {
@@ -19,7 +19,7 @@ export function detailData(app: string, profile: string = DEFAULT_SLICE.profile)
   const rows = buildRows(run, { ...DEFAULT_SLICE, profile }, previous);
   const row = rows.find((r) => r.app === app);
   if (!row) notFound();
-  const control = rows.find((r) => r.control);
+  const control = controlFor(run, rows, app);
   // The same installation across every condition, for the conditions table.
   const conditions = availableSlices(run).map((s) => {
     const slice = { ...s, percentile: DEFAULT_SLICE.percentile };

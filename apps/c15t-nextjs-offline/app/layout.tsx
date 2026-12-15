@@ -1,19 +1,24 @@
-import "./globals.css";
-
+import { ConsentBanner, ConsentDialog, ConsentDialogLink, ConsentRoot } from "@c15t/nextjs";
+import { resolveConsent } from "@c15t/nextjs/server";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Consent } from "@/app/consent";
 
 export const metadata: Metadata = { title: "ConsentBench" };
 
-/**
- * @c15t/nextjs in its documented hosted configuration.
- */
+/** c15t v3's Next.js App Router quickstart, as documented. */
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Consent>{children}</Consent>
+        {/* Not awaited: the page renders while consent resolves. */}
+        <ConsentRoot state={resolveConsent()}>
+          {children}
+          <ConsentBanner />
+          <ConsentDialog />
+          <footer>
+            <ConsentDialogLink>Privacy settings</ConsentDialogLink>
+          </footer>
+        </ConsentRoot>
       </body>
     </html>
   );

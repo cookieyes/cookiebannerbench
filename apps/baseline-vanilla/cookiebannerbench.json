@@ -1,0 +1,8 @@
+{
+  "name": "baseline-vanilla",
+  "label": "Baseline (no SDK, Vite)",
+  "vendor": "none",
+  "bannerSelectors": [],
+  "serviceHosts": [],
+  "tags": ["control"]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-vue",
+  "label": "CookieYes (@cookieyes/vue)",
+  "vendor": "cookieyes",
+  "bannerSelectors": ["[data-cky-banner]", ".cy-banner"],
+  "serviceHosts": [],
+  "tags": ["npm", "offline"],
+  "control": "baseline-vue"
+}

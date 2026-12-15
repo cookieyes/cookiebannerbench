@@ -220,6 +220,18 @@ async function main(): Promise<void> {
       if (selected.length === 0) {
         throw new Error("no apps selected — check --apps and targets.json");
       }
+      // An app measured without the control it is scored against cannot be
+      // scored at all, so stop before the sweep rather than after it.
+      const missing = selected.filter(
+        (app) => app.control !== undefined && !selected.some((s) => s.name === app.control),
+      );
+      if (missing.length > 0) {
+        throw new Error(
+          missing
+            .map((app) => `"${app.name}" is scored against "${app.control}"; select it too`)
+            .join("\n"),
+        );
+      }
       const manifest = await run({
         rootDir,
         apps: selected,

@@ -1,0 +1,8 @@
+{
+  "name": "baseline-vue",
+  "label": "Baseline (no SDK, Vue)",
+  "vendor": "none",
+  "bannerSelectors": [],
+  "serviceHosts": [],
+  "tags": ["control"]
+}

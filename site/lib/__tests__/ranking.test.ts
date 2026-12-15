@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { loadRun, runIds } from "@/data/source";
 import { DEFAULT_SLICE } from "@/lib/config";
 import { formatMetric, parts } from "@/lib/metrics";
-import { buildRows } from "@/lib/ranking";
+import { buildRows, controlFor } from "@/lib/ranking";
+import type { RunManifest } from "@/lib/schema";
 import {
   ANCHORS,
   BANDS,
@@ -287,5 +288,47 @@ describe("formatting", () => {
     expect(parts(0.0012, "shift")).toEqual({ value: "0.001", unit: "" });
     expect(parts(null, "ms")).toEqual({ value: "—", unit: "" });
     expect(formatMetric(2718, "ms")).toBe("2.7 s");
+  });
+});
+
+describe("controlFor", () => {
+  const app = (name: string, control?: string) => ({
+    name,
+    label: name,
+    url: "https://example.com",
+    version: "n/a",
+    ...(control ? { control } : {}),
+  });
+  const run = (apps: RunManifest["apps"]) => ({ apps }) as RunManifest;
+  const rows = [
+    { app: "baseline", control: true },
+    { app: "baseline-nuxt", control: true },
+    { app: "cookieyes-nextjs", control: false },
+    { app: "cookieyes-nuxt", control: false },
+  ];
+  const withNuxt = run([
+    app("baseline"),
+    app("baseline-nuxt"),
+    app("cookieyes-nextjs"),
+    app("cookieyes-nuxt", "baseline-nuxt"),
+  ]);
+
+  it("scores an app against the control it names", () => {
+    expect(controlFor(withNuxt, rows, "cookieyes-nuxt")?.app).toBe("baseline-nuxt");
+  });
+
+  it("gives every other app the control no app names, whatever the row order", () => {
+    expect(controlFor(withNuxt, rows, "cookieyes-nextjs")?.app).toBe("baseline");
+    expect(controlFor(withNuxt, [...rows].reverse(), "cookieyes-nextjs")?.app).toBe("baseline");
+  });
+
+  it("leaves an app unscored when its named control is not in the run", () => {
+    const partial = run([app("baseline"), app("cookieyes-nuxt", "baseline-nuxt")]);
+    expect(controlFor(partial, rows.slice(0, 1), "cookieyes-nuxt")).toBeUndefined();
+  });
+
+  it("keeps a run recorded before controls were named on its one control", () => {
+    const old = run([app("baseline"), app("cookieyes-nextjs")]);
+    expect(controlFor(old, rows, "cookieyes-nextjs")?.app).toBe("baseline");
   });
 });

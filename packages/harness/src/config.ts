@@ -40,6 +40,10 @@ export function parseAppConfig(raw: string, where: string): AppConfig {
   if (typeof vendor !== "string" || vendor.length === 0) {
     fail(where, '"vendor" is required');
   }
+  const { control } = config;
+  if (control !== undefined && (typeof control !== "string" || control.length === 0)) {
+    fail(where, '"control" must be the name of an app');
+  }
   return {
     name,
     label,
@@ -47,7 +51,25 @@ export function parseAppConfig(raw: string, where: string): AppConfig {
     bannerSelectors: asStringArray(config.bannerSelectors, where, "bannerSelectors"),
     serviceHosts: asStringArray(config.serviceHosts, where, "serviceHosts"),
     tags: asStringArray(config.tags, where, "tags"),
+    ...(control === undefined ? {} : { control }),
   };
+}
+
+/**
+ * Every named control must exist and be a control. A typo here would not fail
+ * a run: the app would be scored with no control at all, and show as unscored.
+ */
+export function checkControls(apps: readonly AppConfig[]): void {
+  const byName = new Map(apps.map((app) => [app.name, app]));
+  for (const app of apps) {
+    if (app.control === undefined) continue;
+    const control = byName.get(app.control);
+    if (!control) fail(app.name, `"control" names "${app.control}", which is not an app`);
+    if (!control.tags.includes("control")) {
+      fail(app.name, `"control" names "${app.control}", which is not tagged "control"`);
+    }
+    if (app.tags.includes("control")) fail(app.name, "a control cannot name a control");
+  }
 }
 
 /** Reads every cookiebannerbench.json under the apps directory, sorted by name. */
@@ -70,6 +92,7 @@ export function loadApps(appsDir: string): AppConfig[] {
     }
     apps.push(config);
   }
+  checkControls(apps);
   return apps.sort((a, b) => a.name.localeCompare(b.name));
 }
 

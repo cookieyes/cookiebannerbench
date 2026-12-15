@@ -280,6 +280,29 @@ export default function Methodology() {
             </p>
           </section>
 
+          <section className="region prose" id="frameworks">
+            <h2 className="t-title">Framework controls</h2>
+            <p>
+              The leaderboard&rsquo;s installations all run on one Next.js page, and each is scored
+              against that page with no consent SDK. A package built for another framework cannot
+              run there, so it gets its own control: the same page, built with the same framework
+              and version, with no consent SDK. Its added costs are measured against that page and
+              nothing else, and it is ranked only with installations on the same framework.
+            </p>
+            <p>
+              The control is measured in the same run, interleaved with everything else, and the
+              score&rsquo;s anchors, weights and bands are the same. A run that lacks a
+              framework&rsquo;s control leaves that framework&rsquo;s installations unscored rather
+              than scoring them against another framework&rsquo;s page.
+            </p>
+            <p>
+              Scores do not compare across frameworks. Taking the control out removes a
+              framework&rsquo;s own start-up cost, not the way it renders: a single-page app cannot
+              show a banner before it has mounted, while a server-rendered or static page can carry
+              it in the first HTML. See <a href="/frameworks/">results by framework</a>.
+            </p>
+          </section>
+
           <section className="region prose" id="numbers">
             <h2 className="t-title">Numbers and units</h2>
             <ul className="t-body">

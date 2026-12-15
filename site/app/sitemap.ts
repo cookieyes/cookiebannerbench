@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     at("/", run.finishedAt),
+    at("/frameworks/", run.finishedAt),
     at("/methodology/", latest(ANCHORS_FIXED, run.finishedAt)),
     at("/about/"),
     at("/runs/", run.finishedAt),

@@ -189,17 +189,38 @@ export const loadTargets = cache((): Record<string, Target> => {
  * records it. The run conditions on the method page are where a constant of
  * the harness belongs, stated once and accurately.
  */
+/**
+ * The test app's framework and its pinned version, read off its dependencies.
+ * Meta-frameworks first: a Nuxt app also depends on Vue, a SvelteKit app on
+ * Svelte. An app on Vite alone is plain JavaScript with no framework.
+ */
+const FRAMEWORK_DEPS: readonly [string, string][] = [
+  ["next", "Next.js"],
+  ["nuxt", "Nuxt"],
+  ["@sveltejs/kit", "SvelteKit"],
+  ["astro", "Astro"],
+  ["vue", "Vue"],
+  ["svelte", "Svelte"],
+];
+function frameworkOf(deps: Record<string, string>) {
+  const hit = FRAMEWORK_DEPS.find(([dep]) => deps[dep]);
+  if (hit) return `${hit[1]} ${deps[hit[0]]}`;
+  return deps.vite ? `None (vanilla JS, Vite ${deps.vite})` : "Not recorded";
+}
 export function loadAppMetadata(app: string) {
   const entry = publishedTarget(app);
   if (!entry) throw new Error("Unpublished app");
   const pkg = read(join(REPO, "apps", app, "package.json")) as {
     dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
   };
-  const deps = pkg.dependencies ?? {};
+  const deps = { ...pkg.devDependencies, ...pkg.dependencies };
   let license = "Not recorded";
   let openSource = "Not recorded";
   if (entry.package) {
-    const file = join(REPO, "apps", app, "node_modules", entry.package, "package.json");
+    // The npm name: a mode of a package ("@c15t/nextjs (offline mode)") is not a folder.
+    const name = entry.npmPackage ?? entry.package;
+    const file = join(REPO, "apps", app, "node_modules", name, "package.json");
     if (existsSync(file)) {
       const installed = read(file) as { license?: string };
       license = installed.license ?? license;
@@ -210,7 +231,7 @@ export function loadAppMetadata(app: string) {
   if (entry.licenseNote && license !== "Not recorded")
     license = `${license} (${entry.licenseNote})`;
   return {
-    framework: deps.next ? `Next.js ${deps.next}` : "Not recorded",
+    framework: frameworkOf(deps),
     language: existsSync(join(REPO, "apps", app, "tsconfig.json"))
       ? "TypeScript / JavaScript"
       : "JavaScript",

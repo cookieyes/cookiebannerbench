@@ -332,3 +332,50 @@ describe("controlFor", () => {
     expect(controlFor(old, rows, "cookieyes-nextjs")?.app).toBe("baseline");
   });
 });
+
+describe("framework groups", () => {
+  // The published run with a Vue pair added: a Vue control and one Vue install,
+  // carrying the shared control's and cookieyes-nextjs's figures under new names.
+  const base = loadRun();
+  const withVue = structuredClone(base);
+  const copy = (from: string, to: string) => {
+    for (const [key, value] of Object.entries(base.summary))
+      if (key.startsWith(`${from}|`))
+        withVue.summary[`${to}|${key.slice(from.length + 1)}`] = structuredClone(value);
+  };
+  withVue.apps.push(
+    { name: "baseline-vue", label: "Vue control", url: "https://example.com", version: "n/a" },
+    {
+      name: "cookieyes-vue",
+      label: "CookieYes Vue",
+      url: "https://example.com",
+      version: "@cookieyes/vue@0.2.0",
+      control: "baseline-vue",
+    },
+  );
+  copy("baseline", "baseline-vue");
+  copy("cookieyes-nextjs", "cookieyes-vue");
+
+  it("keeps framework installations and their controls off the main leaderboard", () => {
+    const main = buildRows(withVue, DEFAULT_SLICE);
+    expect(main.map((r) => r.app)).toEqual(buildRows(base, DEFAULT_SLICE).map((r) => r.app));
+  });
+
+  it("scores and ranks a framework's installations only against its own control", () => {
+    const vue = buildRows(withVue, DEFAULT_SLICE, undefined, "vue");
+    expect(vue.map((r) => r.app)).toEqual(["cookieyes-vue", "baseline-vue"]);
+    expect(vue[0]?.rank).toBe(1);
+    // Same figures, same kind of control: the score matches the pair it was copied from.
+    const original = buildRows(base, DEFAULT_SLICE).find((r) => r.app === "cookieyes-nextjs");
+    expect(vue[0]?.scores.overall).toBe(original?.scores.overall);
+  });
+
+  it("leaves a framework installation unscored when the run lacks its control", () => {
+    const orphan = structuredClone(withVue);
+    orphan.apps = orphan.apps.filter((a) => a.name !== "baseline-vue");
+    const vue = buildRows(orphan, DEFAULT_SLICE, undefined, "vue");
+    expect(vue.map((r) => r.app)).toEqual(["cookieyes-vue"]);
+    expect(vue[0]?.scores.overall).toBeNull();
+    expect(vue[0]?.rank).toBeNull();
+  });
+});

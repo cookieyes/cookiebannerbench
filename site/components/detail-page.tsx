@@ -8,6 +8,7 @@ import { DEFAULT_SLICE, detailHref, LEADERBOARD_SLICE, profileLabel } from "@/li
 import { detailData, detailTitle } from "@/lib/detail";
 import { formatDate, formatMetric } from "@/lib/metrics";
 import { MODEL_LABEL } from "@/lib/models";
+import { frameworkLabel } from "@/lib/published";
 import type { Row } from "@/lib/ranking";
 import { BAND_WORD, roundScore } from "@/lib/scoring";
 import { breadcrumbLd, installDatasetLd } from "@/lib/structured-data";
@@ -74,7 +75,10 @@ function Reading({
   over,
   runDate,
   loadCount,
+  field,
 }: {
+  /** What the rank is out of: "tested installations", or the framework's. */
+  field: string;
   name: string;
   profile: string;
   row: Row;
@@ -127,7 +131,7 @@ function Reading({
         ? `${name} is not scored on this profile.`
         : `${name} scored ${row.scores.provisional ? "a provisional " : ""}${roundScore(overall)}/100${
             row.scores.band ? ` (${BAND_WORD[row.scores.band]})` : ""
-          }${row.rank ? ` and ranked ${ordinal(row.rank)} of the ${scored} tested installations` : ""}.`}{" "}
+          }${row.rank && scored > 1 ? ` and ranked ${ordinal(row.rank)} of the ${scored} ${field}` : ""}.`}{" "}
       {banner === undefined || banner === null ? (
         <>
           No banner was detected, so <Term id="bannerVisible">time to banner</Term> and{" "}
@@ -212,9 +216,17 @@ export function DetailPage({
       ? "Not scored"
       : `${scores.provisional ? "Provisional" : BAND_WORD[band ?? "fair"]}${spread ? ` · ${spread}` : ""}`;
   const loadCount = row.n ?? run.iterations;
-  // Back to the leaderboard on the profile this page shows.
-  const leaderboardHref =
-    profile === LEADERBOARD_SLICE.profile ? "/" : `/?profile=${encodeURIComponent(profile)}`;
+  // Back to where this installation is compared: the leaderboard on the profile
+  // this page shows, or its framework's section of the framework page.
+  const leaderboardHref = entry.framework
+    ? `/frameworks/#${entry.framework}`
+    : profile === LEADERBOARD_SLICE.profile
+      ? "/"
+      : `/?profile=${encodeURIComponent(profile)}`;
+  const backLabel = entry.framework ? "Frameworks" : "Leaderboard";
+  const field = entry.framework
+    ? `installations tested on ${frameworkLabel(entry.framework)}`
+    : "tested installations";
   const conditionLine = `${profile.replace("-", " ")} · cold cache · p75 of ${loadCount} loads`;
   // The npm name, which for a package's mode (c15t offline) is not the shown name.
   const npm = entry.npmPackage ?? row.package;
@@ -246,7 +258,9 @@ export function DetailPage({
         />
         <JsonLd
           data={breadcrumbLd([
-            { name: "Leaderboard", path: "/" },
+            entry.framework
+              ? { name: "Frameworks", path: "/frameworks/" }
+              : { name: "Leaderboard", path: "/" },
             { name: row.package ?? row.label, path: detailHref(app, profile) },
           ])}
         />
@@ -254,10 +268,10 @@ export function DetailPage({
         <div className="page-top">
           <a className="btn ghost back" href={leaderboardHref}>
             <BackArrow />
-            Back to leaderboard
+            Back to {backLabel.toLowerCase()}
           </a>
           <nav className="crumbs t-ident-sm" aria-label="Breadcrumb">
-            <a href={leaderboardHref}>Leaderboard</a>
+            <a href={leaderboardHref}>{backLabel}</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{row.package ?? row.label}</span>
           </nav>
@@ -314,6 +328,7 @@ export function DetailPage({
             over={over}
             runDate={formatDate(run.finishedAt)}
             loadCount={loadCount}
+            field={field}
           />
         </section>
 
@@ -326,7 +341,8 @@ export function DetailPage({
           {row.control ? (
             <div className="prose">
               <p className="t-body">
-                This page carries no consent SDK. It is the control every installation on this
+                This page carries no consent SDK. It is the control every
+                {entry.framework ? ` ${frameworkLabel(entry.framework)}` : ""} installation on this
                 condition is measured against: first paint, blocking, bytes and requests are scored
                 as the increase over these figures.
               </p>

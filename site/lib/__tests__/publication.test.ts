@@ -12,7 +12,13 @@ describe("publication boundary", () => {
     // Counted from the list rather than asserted as a magic number, so adding
     // an installation is a one-line change here and not a puzzle.
     expect(new Set(PUBLISHED.map((p) => p.app)).size).toBe(PUBLISHED.length);
-    expect(PUBLISHED.filter((p) => p.installModel === "control")).toHaveLength(1);
+    // One control per group: the leaderboard's shared page, and each framework's own.
+    const groups = PUBLISHED.map((p) => p.framework ?? null);
+    for (const group of new Set(groups))
+      expect(
+        PUBLISHED.filter((p) => (p.framework ?? null) === group && p.installModel === "control"),
+        `controls for ${group ?? "the leaderboard"}`,
+      ).toHaveLength(1);
     const packages = PUBLISHED.flatMap((p) => (p.package ? [p.package] : []));
     expect(new Set(packages).size).toBe(packages.length);
     for (const p of PUBLISHED)

@@ -16,14 +16,16 @@ export function detailData(app: string, profile: string = DEFAULT_SLICE.profile)
   const index = ids.indexOf(run.runId);
   const previous = index > 0 ? loadRun(ids[index - 1]) : undefined;
   if (!run.profiles.includes(profile)) notFound();
-  const rows = buildRows(run, { ...DEFAULT_SLICE, profile }, previous);
+  // Ranked only with the installations it is compared with: its framework's, or the main leaderboard's.
+  const group = entry.framework ?? null;
+  const rows = buildRows(run, { ...DEFAULT_SLICE, profile }, previous, group);
   const row = rows.find((r) => r.app === app);
   if (!row) notFound();
   const control = controlFor(run, rows, app);
   // The same installation across every condition, for the conditions table.
   const conditions = availableSlices(run).map((s) => {
     const slice = { ...s, percentile: DEFAULT_SLICE.percentile };
-    const all = buildRows(run, slice, previous);
+    const all = buildRows(run, slice, previous, group);
     return { slice, row: all.find((r) => r.app === app) as Row, rows: all };
   });
   return { entry, run, rows, row, control, conditions, profile };

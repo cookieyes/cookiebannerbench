@@ -1,5 +1,5 @@
 import type { Percentile } from "@/lib/metrics";
-import type { InstallModel } from "@/lib/published";
+import type { Framework, InstallModel } from "@/lib/published";
 import { PUBLISHED } from "@/lib/published";
 import type { CI, MetricKey, RunManifest } from "@/lib/schema";
 import { methodForRun, roundScore, type Scores, scoreInstallation } from "@/lib/scoring";
@@ -46,8 +46,16 @@ export function availableSlices(run: RunManifest) {
   return run.profiles.flatMap((profile) => caches.map((cache) => ({ profile, cache })));
 }
 
-function baseRows(run: RunManifest, slice: Slice) {
+/**
+ * Which installations are compared with each other: the main leaderboard's
+ * (null), whose installations share one Next.js page, or one framework's. Rows
+ * are scored and ranked only within their group.
+ */
+export type Group = Framework | null;
+
+function baseRows(run: RunManifest, slice: Slice, group: Group) {
   return PUBLISHED.flatMap((entry) => {
+    if ((entry.framework ?? null) !== group) return [];
     const app = run.apps.find((a) => a.name === entry.app);
     if (!app) return [];
     const summary = run.summary[sliceKey(entry.app, slice)];
@@ -97,12 +105,18 @@ export function controlFor<R extends { app: string; control: boolean }>(
 }
 
 /**
- * Rows for one condition, scored against that condition's control, sorted by
- * score. The control sorts last and unranked; an unscored installation sorts
- * after every scored one — never as a zero.
+ * Rows for one condition and one group, scored against that condition's
+ * control, sorted by score. The control sorts last and unranked; an unscored
+ * installation sorts after every scored one — never as a zero. The default
+ * group is the main leaderboard.
  */
-export function buildRows(run: RunManifest, slice: Slice, previous?: RunManifest): Row[] {
-  const base = baseRows(run, slice);
+export function buildRows(
+  run: RunManifest,
+  slice: Slice,
+  previous?: RunManifest,
+  group: Group = null,
+): Row[] {
+  const base = baseRows(run, slice, group);
   const method = methodForRun(run.startedAt);
   const scored = base.map((row) => ({
     ...row,
@@ -119,7 +133,9 @@ export function buildRows(run: RunManifest, slice: Slice, previous?: RunManifest
   const before =
     previous && methodForRun(previous.startedAt) === method
       ? Object.fromEntries(
-          buildRows(previous, slice).map((r) => [r.app, r.scores.overall] as const),
+          buildRows(previous, slice, undefined, group).map(
+            (r) => [r.app, r.scores.overall] as const,
+          ),
         )
       : {};
   // Ranked on the published, rounded score: two rows that print the same

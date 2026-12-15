@@ -31,7 +31,61 @@ export interface PublishedTarget {
    * installed package, so the row never claims more than that version grants.
    */
   licenseNote?: string;
+  /**
+   * For a package that only runs on its own framework: the framework it was
+   * measured on. Such an installation is scored against that framework's own
+   * no-SDK page and ranked only with the other installations on it, never on
+   * the main leaderboard, whose installations share one Next.js page. Absent
+   * for every installation on the main leaderboard and for its control.
+   */
+  framework?: Framework;
 }
+/**
+ * The frameworks with their own control, in the order the page lists them.
+ * A score compares within one framework, never across: what a package adds to
+ * a Nuxt page and what another adds to the shared Next.js page answer different
+ * questions, because each framework's own start-up cost is taken out first.
+ */
+export const FRAMEWORKS = [
+  { id: "vanilla", label: "Vanilla JS" },
+  { id: "vue", label: "Vue" },
+  { id: "nuxt", label: "Nuxt" },
+  { id: "svelte", label: "Svelte" },
+  { id: "sveltekit", label: "SvelteKit" },
+  { id: "astro", label: "Astro" },
+] as const;
+export type Framework = (typeof FRAMEWORKS)[number]["id"];
+export const frameworkLabel = (id: Framework) => FRAMEWORKS.find((f) => f.id === id)?.label ?? id;
+
+/** A framework's no-SDK page: the control every installation on that framework is scored against. */
+const frameworkControl = (framework: Framework): PublishedTarget => ({
+  app: `baseline-${framework}`,
+  displayName: `Baseline, ${frameworkLabel(framework)} (no consent SDK)`,
+  vendor: "none",
+  package: null,
+  installModel: "control",
+  vendorUrl: null,
+  affiliation: null,
+  framework,
+});
+/** A CookieYes framework package, measured on its own framework. */
+const cookieyesOn = (
+  framework: Framework,
+  app: string,
+  pkg: string,
+  npmPackage?: string,
+): PublishedTarget => ({
+  app,
+  displayName: "CookieYes",
+  vendor: "cookieyes",
+  package: pkg,
+  ...(npmPackage ? { npmPackage } : {}),
+  installModel: "self-hosted-npm",
+  vendorUrl: "https://developers.cookieyes.com/",
+  affiliation: "Publishes this site",
+  framework,
+});
+
 export const PUBLISHED: readonly PublishedTarget[] = [
   {
     app: "cookieyes-nextjs",
@@ -154,6 +208,22 @@ export const PUBLISHED: readonly PublishedTarget[] = [
     vendorUrl: null,
     affiliation: null,
   },
+  // Framework packages: each on its own framework, against that framework's control.
+  cookieyesOn("vanilla", "cookieyes-vanilla", "@cookieyes/vanilla"),
+  // The same package's documented pre-rendered setup, which ships the banner's
+  // markup in the HTML: an install mode of the package, shown as one.
+  cookieyesOn(
+    "vanilla",
+    "cookieyes-vanilla-shell",
+    "@cookieyes/vanilla (pre-rendered shell mode)",
+    "@cookieyes/vanilla",
+  ),
+  cookieyesOn("vue", "cookieyes-vue", "@cookieyes/vue"),
+  cookieyesOn("nuxt", "cookieyes-nuxt", "@cookieyes/nuxt"),
+  cookieyesOn("svelte", "cookieyes-svelte", "@cookieyes/svelte"),
+  cookieyesOn("sveltekit", "cookieyes-sveltekit", "@cookieyes/sveltekit"),
+  cookieyesOn("astro", "cookieyes-astro", "@cookieyes/astro"),
+  ...FRAMEWORKS.map((f) => frameworkControl(f.id)),
 ];
 /**
  * Published installations whose app is not yet deployed, so no run can contain
@@ -163,7 +233,11 @@ export const PUBLISHED: readonly PublishedTarget[] = [
  *
  * An entry here is removed the moment its target exists.
  */
-export const AWAITING_DEPLOYMENT: readonly string[] = [];
+export const AWAITING_DEPLOYMENT: readonly string[] = [
+  // The framework packages and their controls: deployed, and in the sweep that
+  // is running; out of this list as soon as that run is committed to results/.
+  ...PUBLISHED.flatMap((p) => (p.framework ? [p.app] : [])),
+];
 
 export const REMOVED = [
   {
@@ -224,7 +298,11 @@ export const REMOVED = [
 export function publishedTarget(app: string) {
   return PUBLISHED.find((entry) => entry.app === app);
 }
-const FRAMEWORK: Record<string, string> = { nextjs: "Next.js", react: "React" };
+const FRAMEWORK: Record<string, string> = {
+  nextjs: "Next.js",
+  react: "React",
+  ...Object.fromEntries(FRAMEWORKS.map((f) => [f.id, f.label])),
+};
 /**
  * One installation's name in words, unique across the published set: the
  * vendor, then the framework its package targets and any mode ("c15t Next.js
@@ -232,7 +310,10 @@ const FRAMEWORK: Record<string, string> = { nextjs: "Next.js", react: "React" };
  * Titles and headings use it; the npm name stays beside it as the identifier.
  */
 export function installName(entry: PublishedTarget): string {
-  if (entry.installModel === "control") return "No-SDK Baseline";
+  if (entry.installModel === "control")
+    return entry.framework
+      ? `No-SDK Baseline, ${frameworkLabel(entry.framework)}`
+      : "No-SDK Baseline";
   if (entry.package) {
     // "@c15t/nextjs (offline mode)" → "c15t Next.js Offline", short enough for a title.
     const [name = "", mode] = entry.package.split(/ \((.+)\)$/);

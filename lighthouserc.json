@@ -3,8 +3,8 @@
     "collect": {
       "url": [
         "http://127.0.0.1:3100/",
-        "http://127.0.0.1:3100/cmp/cookieyes-nextjs/",
-        "http://127.0.0.1:3100/cmp/c15t-react/",
+        "http://127.0.0.1:3100/cmp/cookieyes/nextjs/",
+        "http://127.0.0.1:3100/cmp/c15t/react/",
         "http://127.0.0.1:3100/methodology/",
         "http://127.0.0.1:3100/runs/"
       ],

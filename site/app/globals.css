@@ -3989,3 +3989,94 @@ body {
   margin: 0 0 var(--space-4);
   max-width: 72ch;
 }
+
+/* ── Framework switch · a dropdown of links ──────────────────────────────
+   Looks like the condition selects (32 tall, CSS chevron); opens a menu of
+   anchors like the column picker's. */
+.fw-menu-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.fw-menu {
+  position: relative;
+}
+.fw-menu summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  height: 32px;
+  min-width: 168px;
+  justify-content: space-between;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-control, var(--border));
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fw-menu summary::-webkit-details-marker {
+  display: none;
+}
+.fw-menu summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-right: 1.5px solid var(--icon-rest);
+  border-bottom: 1.5px solid var(--icon-rest);
+  transform: translateY(-2px) rotate(45deg);
+}
+.fw-menu[open] summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.fw-menu summary:focus-visible {
+  outline: 2px solid var(--interactive);
+  outline-offset: 2px;
+}
+.fw-menu .menu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: var(--z-popover);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-popover);
+  padding: var(--space-2);
+  min-width: 100%;
+  display: grid;
+  gap: 2px;
+}
+.fw-menu .menu a {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .fw-menu .menu a:hover {
+    background: var(--surface-hover);
+  }
+}
+.fw-menu .menu a[aria-current="page"] {
+  background: var(--surface-selected);
+  font-weight: 500;
+}
+.board-switch {
+  margin-bottom: var(--space-3);
+}
+.detail-switch {
+  margin: var(--space-4) 0 var(--space-6);
+}
+.detail-switch:empty {
+  display: none;
+}

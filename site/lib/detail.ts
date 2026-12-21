@@ -4,7 +4,14 @@ import { loadRun, runIds } from "@/data/source";
 import { DEFAULT_SLICE, detailHref, profileLabel, SITE_URL } from "@/lib/config";
 import { formatDate, formatMetric } from "@/lib/metrics";
 import { pageMetadata } from "@/lib/page-metadata";
-import { installName, publishedTarget } from "@/lib/published";
+import {
+  appFromSlug,
+  installName,
+  installPath,
+  installSlug,
+  PUBLISHED,
+  publishedTarget,
+} from "@/lib/published";
 import { availableSlices, buildRows, controlFor, type Row } from "@/lib/ranking";
 import { BAND_WORD, roundScore } from "@/lib/scoring";
 
@@ -66,6 +73,17 @@ export function detailMetadata(app: string, profile: string = DEFAULT_SLICE.prof
     title,
     description,
     path,
-    image: { url: `${SITE_URL}/cmp/${app}/opengraph-image/`, alt: `${name} benchmark result` },
+    image: {
+      url: `${SITE_URL}${installPath(app)}opengraph-image/`,
+      alt: `${name} benchmark result`,
+    },
   });
+}
+
+/** An installation's route params, and back: the address never carries the internal app name. */
+export const installParams = () => PUBLISHED.map((p) => installSlug(p.app));
+export function appForParams({ vendor, install }: { vendor: string; install: string }): string {
+  const app = appFromSlug(vendor, install);
+  if (!app) notFound();
+  return app;
 }

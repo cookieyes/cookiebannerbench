@@ -1,5 +1,5 @@
 import { loadMeasurements, loadRun } from "@/data/source";
-import { PUBLISHED, publishedTarget } from "@/lib/published";
+import { appFromSlug, installSlug, PUBLISHED } from "@/lib/published";
 
 /**
  * The raw trace behind one row: every individual load for this installation
@@ -9,12 +9,16 @@ import { PUBLISHED, publishedTarget } from "@/lib/published";
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return PUBLISHED.map((p) => ({ app: p.app }));
+  return PUBLISHED.map((p) => installSlug(p.app));
 }
 
-export async function GET(_request: Request, { params }: { params: Promise<{ app: string }> }) {
-  const { app } = await params;
-  if (!publishedTarget(app)) return new Response("Not found", { status: 404 });
+export async function GET(
+  _request: Request,
+  { params }: { params: Promise<{ vendor: string; install: string }> },
+) {
+  const { vendor, install } = await params;
+  const app = appFromSlug(vendor, install);
+  if (!app) return new Response("Not found", { status: 404 });
   const run = loadRun();
   const body = {
     runId: run.runId,

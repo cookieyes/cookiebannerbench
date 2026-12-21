@@ -1,3 +1,4 @@
+import { FrameworkMenu } from "@/components/framework-menu";
 import { Mark, ScoreChip, Value } from "@/components/ui";
 import { detailHref, LEADERBOARD_SLICE } from "@/lib/config";
 import { formatMetric, type Unit } from "@/lib/metrics";
@@ -522,19 +523,16 @@ export function Results({
  * reader at the leaderboard rather than back at the top of the page.
  */
 function Tabs({ tabs, group }: { tabs: Tab[]; group: Group }) {
-  if (tabs.length < 2) return null;
   return (
-    <nav className="board-tabs" aria-label="Framework">
-      {tabs.map((t) => (
-        <a
-          key={t.href}
-          href={`${t.href}#leaderboard`}
-          aria-current={t.group === group ? "page" : undefined}
-        >
-          {t.label}
-        </a>
-      ))}
-    </nav>
+    <div className="board-switch">
+      <FrameworkMenu
+        options={tabs.map((t) => ({
+          label: t.label,
+          href: `${t.href}#leaderboard`,
+          current: t.group === group,
+        }))}
+      />
+    </div>
   );
 }
 
@@ -560,6 +558,12 @@ function Scope({ group, rows }: { group: Group; rows: Row[] }) {
       Every installation on this tab runs on the same {name} page and is scored against that page
       with no consent tool. Compare scores within a tab, not across tabs.{" "}
       <a href="/methodology/#frameworks">Why</a>.
+      {group === "vanilla"
+        ? " A page with no JavaScript framework. npm packages are bundled with Vite; the others are pasted script tags."
+        : null}
+      {group === "tanstackstart"
+        ? " Ketch is not listed: since December 2026 its CDN returns an empty script to automated (headless) browsers, so its banner cannot be measured here."
+        : null}
       {only
         ? ` ${only} is the only vendor measured on ${name} in this run so far; a vendor missing here is a gap in this benchmark, not a verdict on that vendor.`
         : null}

@@ -1,5 +1,11 @@
 import { loadRun, runIds } from "@/data/source";
-import { FRAMEWORKS, type Framework, frameworkLabel, PUBLISHED } from "@/lib/published";
+import {
+  FRAMEWORKS,
+  type Framework,
+  frameworkLabel,
+  frameworkSlug,
+  PUBLISHED,
+} from "@/lib/published";
 import { availableSlices, buildRows, type Group, type Row } from "@/lib/ranking";
 import type { RunManifest } from "@/lib/schema";
 
@@ -40,7 +46,7 @@ export function frameworksIn(run: RunManifest): Framework[] {
 }
 
 /** A leaderboard tab's address: the main leaderboard is the home page. */
-export const tabHref = (group: Group) => (group ? `/leaderboard/${group}/` : "/");
+export const tabHref = (group: Group) => (group ? `/leaderboard/${frameworkSlug(group)}/` : "/");
 
 export interface Tab {
   group: Group;

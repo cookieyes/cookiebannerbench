@@ -19,8 +19,8 @@ const selected =
   process.env.AUDIT_SMOKE === "1"
     ? [
         "/",
-        "/cmp/cookieyes-nextjs/",
-        "/cmp/c15t-react/",
+        "/cmp/cookieyes/nextjs/",
+        "/cmp/c15t/react/",
         "/methodology/",
         "/about/",
         "/privacy/",
@@ -253,7 +253,7 @@ try {
     assert.ok(n >= 2, "rows rendered without JavaScript");
     assert.equal(await p.locator('[data-chart="score"] .bar').count(), n);
     // Whichever profile the leaderboard opens on, its link goes to that profile's page.
-    await p.locator('tbody a[href^="/cmp/cookieyes-nextjs/"]').first().click();
+    await p.locator('tbody a[href^="/cmp/cookieyes/nextjs/"]').first().click();
     // Landed on the detail page: its title names the installation and profile.
     assert.match(await p.title(), /^CookieYes Next\.js Benchmark – /);
     report.noJavaScript.push({

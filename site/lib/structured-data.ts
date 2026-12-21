@@ -1,6 +1,7 @@
 import { GITHUB_URL, LICENSE_URL, SITE_NAME, SITE_URL } from "@/lib/config";
 import { FAQ } from "@/lib/faq";
 import { METRICS } from "@/lib/metrics";
+import { installPath } from "@/lib/published";
 import type { Row } from "@/lib/ranking";
 import type { RunManifest } from "@/lib/schema";
 
@@ -74,7 +75,7 @@ export function benchmarkDatasetLd(run: RunManifest, rows: Row[]) {
     identifier: run.runId,
     ...common(run),
     distribution: [runDownload(run)],
-    hasPart: rows.map((r) => ({ "@id": `${SITE_URL}/cmp/${r.app}/#dataset` })),
+    hasPart: rows.map((r) => ({ "@id": `${SITE_URL}${installPath(r.app)}#dataset` })),
   };
 }
 
@@ -112,7 +113,7 @@ export function installDatasetLd(run: RunManifest, app: string, path: string, na
       {
         "@type": "DataDownload",
         encodingFormat: "application/json",
-        contentUrl: `${SITE_URL}/cmp/${app}/trace.json`,
+        contentUrl: `${SITE_URL}${installPath(app)}trace.json`,
       },
     ],
   };
@@ -132,7 +133,7 @@ export function itemListLd(rows: Row[], path = "/") {
         "@type": "ListItem",
         position: i + 1,
         name: `${r.label}${r.package ? ` ${r.package}` : ""}`,
-        url: `${SITE_URL}/cmp/${r.app}/`,
+        url: `${SITE_URL}${installPath(r.app)}`,
       })),
   };
 }

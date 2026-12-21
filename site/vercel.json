@@ -2,6 +2,545 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
+      "src": "^/leaderboard/vanilla/?$",
+      "status": 308,
+      "headers": {
+        "Location": "/leaderboard/plain-html/"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-nextjs(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-react(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/react/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/nextjs-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-nextjs(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-react(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/react/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-nextjs-offline(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/nextjs-offline/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-react-offline(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/react-offline/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/nextjs/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-vanilla-shell(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/plain-html-shell/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/plain-html-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-vanilla(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/plain-html/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/vue-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-vue(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/vue/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/nuxt-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-nuxt(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/nuxt/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/svelte-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-svelte(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/svelte/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/sveltekit-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-sveltekit(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/sveltekit/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/astro-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/ketch-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/ketch/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-astro(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/astro/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/tanstack-start/$1"
+      }
+    },
+    {
+      "src": "^/cmp/baseline-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/no-consent-tool/tanstack-start/$1"
+      }
+    },
+    {
+      "src": "^/cmp/cookieyes-cdn-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/cookieyes/tanstack-start-script-tag/$1"
+      }
+    },
+    {
+      "src": "^/cmp/c15t-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/c15t/tanstack-start/$1"
+      }
+    },
+    {
+      "src": "^/cmp/onetrust-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/onetrust/tanstack-start/$1"
+      }
+    },
+    {
+      "src": "^/cmp/osano-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/osano/tanstack-start/$1"
+      }
+    },
+    {
+      "src": "^/cmp/iubenda-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/iubenda/tanstack-start/$1"
+      }
+    },
+    {
+      "src": "^/cmp/enzuzo-tanstackstart(?:/((?:fast-desktop|throttled-mobile|trace\\.json|opengraph-image)(?:/.*)?)?)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/cmp/enzuzo/tanstack-start/$1"
+      }
+    },
+    {
       "src": "^/$",
       "has": [
         {

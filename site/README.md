@@ -101,10 +101,10 @@ The site derives its vendor list from the harness — there is no list to edit.
 2. Deploy it and add its entry to `../targets.json`.
 3. Run the harness so the vendor appears in a `run.json`.
 4. Rebuild. `generateStaticParams` picks up the new vendor and generates
-   `/cmp/<vendor>`, its OG image and its sitemap entry.
+   `/cmp/<vendor>/<install>/`, its OG image and its sitemap entry.
 
 Only the display name needs adding, in the `DISPLAY` map in
-`app/cmp/[vendor]/page.tsx`.
+`app/cmp/[vendor]/[install]/page.tsx`.
 
 ## Checks
 

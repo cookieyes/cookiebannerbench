@@ -4,9 +4,9 @@ import { Leaderboard } from "@/components/leaderboard";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { loadRun } from "@/data/source";
-import { frameworksIn, leaderboardData, leaderboardTabs } from "@/lib/page-data";
+import { frameworksIn, leaderboardData, leaderboardTabs, tabHref } from "@/lib/page-data";
 import { pageMetadata } from "@/lib/page-metadata";
-import { FRAMEWORKS, type Framework, frameworkLabel } from "@/lib/published";
+import { FRAMEWORKS, type Framework, frameworkFromSlug, frameworkLabel } from "@/lib/published";
 
 /**
  * A page per framework the benchmark knows, measured in the published run or
@@ -15,13 +15,13 @@ import { FRAMEWORKS, type Framework, frameworkLabel } from "@/lib/published";
  * frameworks get a tab, a sitemap entry and a place in search.
  */
 export function generateStaticParams() {
-  return FRAMEWORKS.map((f) => ({ framework: f.id }));
+  return FRAMEWORKS.map((f) => ({ framework: f.slug }));
 }
 
 type Params = { params: Promise<{ framework: string }> };
 
-function framework(id: string): Framework {
-  const found = FRAMEWORKS.find((f) => f.id === id)?.id;
+function framework(slug: string): Framework {
+  const found = frameworkFromSlug(slug);
   if (!found) notFound();
   return found;
 }
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const metadata = pageMetadata({
     title: `${name} Cookie Banner Performance`,
     description: `Cookie banners on ${name}, each scored against the same ${name} page with no consent tool: time to banner, LCP, blocking time and bytes added, with every measurement public.`,
-    path: `/leaderboard/${id}/`,
+    path: tabHref(id),
   });
   return measured(id) ? metadata : { ...metadata, robots: { index: false } };
 }

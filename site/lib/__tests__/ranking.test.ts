@@ -336,7 +336,13 @@ describe("controlFor", () => {
 describe("framework groups", () => {
   // The published run with a Vue pair added: a Vue control and one Vue install,
   // carrying the shared control's and cookieyes-nextjs's figures under new names.
-  const base = loadRun();
+  // Any Vue installations the published run already has are set aside first,
+  // so the pair below is the whole Vue group.
+  const loaded = loadRun();
+  const base = {
+    ...loaded,
+    apps: loaded.apps.filter((a) => a.name !== "baseline-vue" && a.control !== "baseline-vue"),
+  };
   const withVue = structuredClone(base);
   const copy = (from: string, to: string) => {
     for (const [key, value] of Object.entries(base.summary))

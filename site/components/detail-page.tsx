@@ -1,4 +1,5 @@
 import { FieldStrip, RunDistribution, ScoreRing, ScoreTable, Waterfall } from "@/components/charts";
+import { FrameworkMenu } from "@/components/framework-menu";
 import { JsonLd } from "@/components/json-ld";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -9,7 +10,7 @@ import { detailData, detailTitle } from "@/lib/detail";
 import { formatDate, formatMetric } from "@/lib/metrics";
 import { MODEL_LABEL } from "@/lib/models";
 import { tabHref } from "@/lib/page-data";
-import { frameworkLabel } from "@/lib/published";
+import { frameworkLabel, frameworkOptions, installPath } from "@/lib/published";
 import type { Row } from "@/lib/ranking";
 import { BAND_WORD, roundScore } from "@/lib/scoring";
 import { breadcrumbLd, installDatasetLd } from "@/lib/structured-data";
@@ -189,6 +190,7 @@ export function DetailPage({
   profile?: string;
 }) {
   const { entry, run, rows, row, control, conditions } = detailData(app, profile);
+  const measuredApps = new Set(run.apps.map((a) => a.name));
   const { name } = detailTitle(app, profile);
   const meta = loadAppMetadata(app);
   const target = loadTargets()[app];
@@ -306,11 +308,25 @@ export function DetailPage({
               Test app
               <OutArrow />
             </a>
-            <a className="btn" href={`/cmp/${app}/trace.json`} download>
+            <a className="btn" href={`${installPath(app)}trace.json`} download>
               Download trace
             </a>
           </div>
         </header>
+
+        {/* The same install on the other frameworks it was measured on, at the
+            page's left edge where the eye starts. */}
+        <div className="detail-switch">
+          <FrameworkMenu
+            options={frameworkOptions(app)
+              .filter((o) => measuredApps.has(o.app))
+              .map((o) => ({
+                label: o.label,
+                href: detailHref(o.app, profile),
+                current: o.app === app,
+              }))}
+          />
+        </div>
 
         {/* The condition, and the result in words */}
         <section className="region prose detail-reading" aria-label="This result in words">

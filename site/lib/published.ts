@@ -47,15 +47,20 @@ export interface PublishedTarget {
  * questions, because each framework's own start-up cost is taken out first.
  */
 export const FRAMEWORKS = [
-  { id: "vanilla", label: "Vanilla JS" },
-  { id: "vue", label: "Vue" },
-  { id: "nuxt", label: "Nuxt" },
-  { id: "svelte", label: "Svelte" },
-  { id: "sveltekit", label: "SvelteKit" },
-  { id: "astro", label: "Astro" },
+  { id: "vanilla", slug: "plain-html", label: "Plain HTML" },
+  { id: "vue", slug: "vue", label: "Vue" },
+  { id: "nuxt", slug: "nuxt", label: "Nuxt" },
+  { id: "svelte", slug: "svelte", label: "Svelte" },
+  { id: "sveltekit", slug: "sveltekit", label: "SvelteKit" },
+  { id: "astro", slug: "astro", label: "Astro" },
+  { id: "tanstackstart", slug: "tanstack-start", label: "TanStack Start" },
 ] as const;
 export type Framework = (typeof FRAMEWORKS)[number]["id"];
 export const frameworkLabel = (id: Framework) => FRAMEWORKS.find((f) => f.id === id)?.label ?? id;
+/** A framework as its addresses name it: /leaderboard/<slug>/, /cmp/<vendor>/<slug>/. */
+export const frameworkSlug = (id: Framework) => FRAMEWORKS.find((f) => f.id === id)?.slug ?? id;
+export const frameworkFromSlug = (slug: string): Framework | undefined =>
+  FRAMEWORKS.find((f) => f.slug === slug)?.id;
 
 /** A framework's no-SDK page: the control every installation on that framework is scored against. */
 const frameworkControl = (framework: Framework): PublishedTarget => ({
@@ -86,7 +91,52 @@ const cookieyesOn = (
   framework,
 });
 
-export const PUBLISHED: readonly PublishedTarget[] = [
+/** c15t's own package for each framework (Nuxt and SvelteKit use the Vue and Svelte packages). */
+const C15T_PACKAGE: Record<Framework, string> = {
+  vanilla: "@c15t/browser",
+  vue: "@c15t/vue",
+  nuxt: "@c15t/vue (Nuxt module)",
+  svelte: "@c15t/svelte",
+  sveltekit: "@c15t/svelte (SvelteKit)",
+  astro: "@c15t/astro",
+  tanstackstart: "@c15t/tanstack-start",
+};
+
+/**
+ * Every vendor measured on every framework: the same install as the vendor's
+ * Next.js row, on that framework's page, scored against that framework's control.
+ */
+const competitorsOn = (framework: Framework): PublishedTarget[] => {
+  const on = (base: string, overrides: Partial<PublishedTarget> = {}): PublishedTarget => {
+    const entry = BASE_ENTRIES.find((e) => e.app === base);
+    if (!entry) throw new Error(`no base entry ${base}`);
+    return { ...entry, app: `${base}-${framework}`, framework, ...overrides };
+  };
+  const pkg = C15T_PACKAGE[framework];
+  return [
+    on("cookieyes-cdn"),
+    {
+      ...on("c15t-react"),
+      app: `c15t-${framework}`,
+      package: pkg,
+      npmPackage: pkg.split(" ")[0] ?? pkg,
+    },
+    on("onetrust"),
+    on("osano"),
+    on("iubenda"),
+    on("ketch"),
+    on("enzuzo"),
+  ].filter((entry) => !NOT_MEASURABLE.has(entry.app));
+};
+/**
+ * Framework rows a vendor's own CDN made impossible to measure. Ketch's CDN
+ * has answered HeadlessChrome with an empty 204 since after Dec 18 2026, so
+ * its boot script never loads in the harness; its rows on the other
+ * frameworks were measured before that. See REMOVED.
+ */
+const NOT_MEASURABLE = new Set(["ketch-tanstackstart"]);
+
+const BASE_ENTRIES: readonly PublishedTarget[] = [
   {
     app: "cookieyes-nextjs",
     displayName: "CookieYes",
@@ -95,7 +145,6 @@ export const PUBLISHED: readonly PublishedTarget[] = [
     installModel: "self-hosted-npm",
     vendorUrl: "https://developers.cookieyes.com/",
     affiliation: "Publishes this site",
-    licenseNote: "Apache-2.0 from the next release",
   },
   {
     app: "cookieyes-react",
@@ -105,7 +154,6 @@ export const PUBLISHED: readonly PublishedTarget[] = [
     installModel: "self-hosted-npm",
     vendorUrl: "https://developers.cookieyes.com/",
     affiliation: "Publishes this site",
-    licenseNote: "Apache-2.0 from the next release",
   },
   {
     app: "cookieyes-cdn",
@@ -223,7 +271,13 @@ export const PUBLISHED: readonly PublishedTarget[] = [
   cookieyesOn("svelte", "cookieyes-svelte", "@cookieyes/svelte"),
   cookieyesOn("sveltekit", "cookieyes-sveltekit", "@cookieyes/sveltekit"),
   cookieyesOn("astro", "cookieyes-astro", "@cookieyes/astro"),
+  cookieyesOn("tanstackstart", "cookieyes-tanstackstart", "@cookieyes/tanstackstart"),
   ...FRAMEWORKS.map((f) => frameworkControl(f.id)),
+];
+
+export const PUBLISHED: readonly PublishedTarget[] = [
+  ...BASE_ENTRIES,
+  ...FRAMEWORKS.flatMap((f) => competitorsOn(f.id)),
 ];
 /**
  * Published installations whose app is not yet deployed, so no run can contain
@@ -234,9 +288,8 @@ export const PUBLISHED: readonly PublishedTarget[] = [
  * An entry here is removed the moment its target exists.
  */
 export const AWAITING_DEPLOYMENT: readonly string[] = [
-  // The framework packages and their controls: deployed, and in the sweep that
-  // is running; out of this list as soon as that run is committed to results/.
-  ...PUBLISHED.flatMap((p) => (p.framework ? [p.app] : [])),
+  // Installations deployed but not yet in the published run. Empty: the
+  // Dec 2026 run measured every one.
 ];
 
 export const REMOVED = [
@@ -257,6 +310,13 @@ export const REMOVED = [
     category: "invalid-banner-run",
     reason: "Test domain not licensed for normal vendor-script operation.",
     aliases: ["cookie-control", "Cookie Control", "/cmp/civic"],
+  },
+  {
+    app: "ketch-tanstackstart",
+    category: "invalid-banner-run",
+    reason:
+      "Ketch's CDN returns an empty boot script to headless browsers (since after Dec 18 2026); no banner can be measured.",
+    aliases: ["ketch-tanstackstart"],
   },
   {
     app: "cookieyes-core",
@@ -314,6 +374,13 @@ export function installName(entry: PublishedTarget): string {
     return entry.framework
       ? `No-SDK Baseline, ${frameworkLabel(entry.framework)}`
       : "No-SDK Baseline";
+  // On a framework's own page the framework is the point: "OneTrust on Vue",
+  // "CookieYes CDN Script on Vue", "CookieYes on Plain HTML (shell)".
+  if (entry.framework) {
+    const cdn = entry.installModel === "vendor-cdn" && hasOtherInstall(entry) ? " CDN Script" : "";
+    const shell = entry.app.endsWith("-shell") ? " (shell)" : "";
+    return `${entry.displayName}${cdn} on ${frameworkLabel(entry.framework)}${shell}`;
+  }
   if (entry.package) {
     // "@c15t/nextjs (offline mode)" → "c15t Next.js Offline", short enough for a title.
     const [name = "", mode] = entry.package.split(/ \((.+)\)$/);
@@ -321,8 +388,86 @@ export function installName(entry: PublishedTarget): string {
     const suffix = mode?.replace(/ mode$/, "").replace(/^\w/, (c) => c.toUpperCase());
     return [entry.displayName, FRAMEWORK[slug] ?? slug, suffix].filter(Boolean).join(" ");
   }
-  const siblings = PUBLISHED.filter((p) => p.vendor === entry.vendor);
-  return siblings.length > 1 ? `${entry.displayName} CDN Script` : entry.displayName;
+  return hasOtherInstall(entry) ? `${entry.displayName} CDN Script` : entry.displayName;
 }
+/** A vendor measured both as its script tag and another way, so the script tag needs naming. */
+const hasOtherInstall = (entry: PublishedTarget) =>
+  PUBLISHED.some((p) => p.vendor === entry.vendor && p.installModel !== entry.installModel);
 export const INCLUSION_RULE =
   "An installable consent product is published when its banner renders on the test domain and the vendor’s licensing permits that domain. A load in which no banner was detected is counted and shown on the row, never dropped quietly. Internal experimental variants are not published; the no-SDK baseline is shown separately as the control every cost is measured against.";
+
+/* ── Addresses ─────────────────────────────────────────────────────────────
+ * Every installation has a page at /cmp/<vendor>/<install>/, where
+ * <install> names the framework the test page is built with and, for the
+ * rarer ways of installing, how: nextjs-offline, vue-script-tag,
+ * plain-html-shell. A reader searching "cookieyes vue" lands on a path that
+ * says it.
+ */
+
+/** The page's framework as its address names it; the shared page is Next.js, React packages say react. */
+function pageFrameworkSlug(entry: PublishedTarget): string {
+  if (entry.framework) return frameworkSlug(entry.framework);
+  return /(^|-)react(-|$)/.test(entry.app) ? "react" : "nextjs";
+}
+const PAGE_FRAMEWORK_LABEL: Record<string, string> = {
+  nextjs: "Next.js",
+  react: "React",
+  ...Object.fromEntries(FRAMEWORKS.map((f) => [f.slug, f.label])),
+};
+const PAGE_FRAMEWORK_ORDER = ["nextjs", "react", ...FRAMEWORKS.map((f) => f.slug)];
+
+/** How an installation differs from the vendor's usual install, if it does. */
+function variantOf(entry: PublishedTarget): string | null {
+  if (entry.app.endsWith("-offline")) return "offline";
+  if (entry.app.endsWith("-shell")) return "shell";
+  // CookieYes is measured both as packages and as its hosted script tag; the
+  // other CDN vendors have only the script tag, so theirs needs no suffix.
+  if (entry.vendor === "cookieyes" && entry.installModel === "vendor-cdn") return "script-tag";
+  return null;
+}
+const vendorSlug = (entry: PublishedTarget) =>
+  entry.vendor === "none" ? "no-consent-tool" : entry.vendor;
+
+export interface InstallSlug {
+  vendor: string;
+  install: string;
+}
+export function installSlug(app: string): InstallSlug {
+  const entry = publishedTarget(app);
+  if (!entry) throw new Error(`${app} is not published`);
+  const variant = variantOf(entry);
+  return {
+    vendor: vendorSlug(entry),
+    install: `${pageFrameworkSlug(entry)}${variant ? `-${variant}` : ""}`,
+  };
+}
+/** The base address of an installation's pages, with a trailing slash. */
+export const installPath = (app: string) => {
+  const { vendor, install } = installSlug(app);
+  return `/cmp/${vendor}/${install}/`;
+};
+export function appFromSlug(vendor: string, install: string): string | undefined {
+  return PUBLISHED.find((p) => {
+    const slug = installSlug(p.app);
+    return slug.vendor === vendor && slug.install === install;
+  })?.app;
+}
+
+export interface FrameworkOption {
+  app: string;
+  label: string;
+}
+/**
+ * The same vendor, installed the same way, on every framework it was measured
+ * on: what a framework menu on a detail page offers.
+ */
+export function frameworkOptions(app: string): FrameworkOption[] {
+  const entry = publishedTarget(app);
+  if (!entry) return [];
+  const variant = variantOf(entry);
+  const vendor = vendorSlug(entry);
+  return PUBLISHED.filter((p) => vendorSlug(p) === vendor && variantOf(p) === variant)
+    .map((p) => ({ app: p.app, fw: pageFrameworkSlug(p) }))
+    .sort((a, b) => PAGE_FRAMEWORK_ORDER.indexOf(a.fw) - PAGE_FRAMEWORK_ORDER.indexOf(b.fw))
+    .map(({ app: id, fw }) => ({ app: id, label: PAGE_FRAMEWORK_LABEL[fw] ?? fw }));
+}

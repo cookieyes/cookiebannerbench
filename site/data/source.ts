@@ -196,6 +196,7 @@ export const loadTargets = cache((): Record<string, Target> => {
  */
 const FRAMEWORK_DEPS: readonly [string, string][] = [
   ["next", "Next.js"],
+  ["@tanstack/react-start", "TanStack Start"],
   ["nuxt", "Nuxt"],
   ["@sveltejs/kit", "SvelteKit"],
   ["astro", "Astro"],
@@ -205,7 +206,7 @@ const FRAMEWORK_DEPS: readonly [string, string][] = [
 function frameworkOf(deps: Record<string, string>) {
   const hit = FRAMEWORK_DEPS.find(([dep]) => deps[dep]);
   if (hit) return `${hit[1]} ${deps[hit[0]]}`;
-  return deps.vite ? `None (vanilla JS, Vite ${deps.vite})` : "Not recorded";
+  return deps.vite ? `None (plain HTML, Vite ${deps.vite})` : "Not recorded";
 }
 export function loadAppMetadata(app: string) {
   const entry = publishedTarget(app);

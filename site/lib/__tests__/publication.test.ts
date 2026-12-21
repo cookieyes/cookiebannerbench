@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadRawRun, loadRun, runIds, validatePublication } from "@/data/source";
 import { DEFAULT_SLICE } from "@/lib/config";
-import { AWAITING_DEPLOYMENT, PUBLISHED, REMOVED } from "@/lib/published";
+import { AWAITING_DEPLOYMENT, installPath, PUBLISHED, REMOVED } from "@/lib/published";
 import { buildRows } from "@/lib/ranking";
 
 describe("publication boundary", () => {
@@ -106,8 +106,8 @@ describe("publication boundary", () => {
         }
       }
       for (const p of PUBLISHED) {
-        expect(files).toContain(`out/cmp/${p.app}/index.html`);
-        expect(files).toContain(`out/cmp/${p.app}/trace.json`);
+        expect(files).toContain(`out${installPath(p.app)}index.html`);
+        expect(files).toContain(`out${installPath(p.app)}trace.json`);
       }
     },
   );

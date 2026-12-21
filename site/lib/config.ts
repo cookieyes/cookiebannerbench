@@ -1,3 +1,4 @@
+import { installPath } from "@/lib/published";
 export const SITE_URL = "https://www.cookiebannerbench.com";
 export const SITE_NAME = "Cookiebannerbench";
 export const GITHUB_URL = "https://github.com/cookieyes/cookiebannerbench";
@@ -26,10 +27,11 @@ export const DEFAULT_SLICE = {
 export const LEADERBOARD_SLICE = { ...DEFAULT_SLICE, profile: "fast-desktop" };
 /**
  * An installation's detail page for a test profile. The default profile keeps
- * the plain /cmp/<app>/ address; every other profile has its own page beneath it.
+ * the plain /cmp/<vendor>/<install>/ address; every other profile has
+ * its own page beneath it.
  */
 export const detailHref = (app: string, profile: string = DEFAULT_SLICE.profile) =>
-  profile === DEFAULT_SLICE.profile ? `/cmp/${app}/` : `/cmp/${app}/${profile}/`;
+  profile === DEFAULT_SLICE.profile ? installPath(app) : `${installPath(app)}${profile}/`;
 /**
  * A test profile as page titles and headings name it. "Throttled", not
  * "mobile": the profile throttles CPU and network, it does not emulate a phone.

@@ -1,17 +1,20 @@
-import { detailData } from "@/lib/detail";
+import { appForParams, detailData, installParams } from "@/lib/detail";
 import { formatMetric } from "@/lib/metrics";
 import { OG_SIZE, renderOg } from "@/lib/og";
-import { PUBLISHED } from "@/lib/published";
 import { BAND_WORD, roundScore } from "@/lib/scoring";
 export const dynamic = "force-static";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const alt = "Measured installation result — Cookiebannerbench";
 export function generateStaticParams() {
-  return PUBLISHED.map((p) => ({ app: p.app }));
+  return installParams();
 }
-export default async function Image({ params }: { params: Promise<{ app: string }> }) {
-  const { app } = await params;
+export default async function Image({
+  params,
+}: {
+  params: Promise<{ vendor: string; install: string }>;
+}) {
+  const app = appForParams(await params);
   const { row, run } = detailData(app);
   if (row.control)
     return renderOg(

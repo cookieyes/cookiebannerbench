@@ -23,6 +23,21 @@ const enhance = () => {
     });
   }
 
+  /* ── Framework menu: a dropdown of links ────────────────────────────────
+     It works as a plain <details> without this; this closes it on a click
+     elsewhere or Escape, the way a dropdown is expected to behave. */
+  const openMenus = () => document.querySelectorAll(".fw-menu[open]");
+  document.addEventListener("click", (event) => {
+    for (const menu of openMenus()) if (!menu.contains(event.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    for (const menu of openMenus()) {
+      menu.open = false;
+      menu.querySelector("summary")?.focus();
+    }
+  });
+
   /* ── How we test: one page, three parts ─────────────────────────────────
      Every part is in the document already, so without this the page is one
      long read and the switcher is a list of links into it. With this the

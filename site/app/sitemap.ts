@@ -28,7 +28,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     at("/about/"),
     at("/runs/", run.finishedAt),
     at("/privacy/", new Date(`${LEGAL.lastUpdated} UTC`).toISOString()),
-    ...PUBLISHED.flatMap((p) =>
+    // Only installations the run measured: one still awaiting its first run
+    // has a page that says so, and no place in search.
+    ...PUBLISHED.filter((p) => run.apps.some((a) => a.name === p.app)).flatMap((p) =>
       run.profiles.map((profile) => at(detailHref(p.app, profile), run.finishedAt)),
     ),
     ...loadHistory().map((r) => at(`/runs/${r.id}/`, r.finishedAt)),

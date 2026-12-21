@@ -1,13 +1,14 @@
 import { DetailPage } from "@/components/detail-page";
-import { detailMetadata } from "@/lib/detail";
-import { PUBLISHED } from "@/lib/published";
+import { appForParams, detailMetadata, installParams } from "@/lib/detail";
+
+type Params = { params: Promise<{ vendor: string; install: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
-  return PUBLISHED.map((p) => ({ app: p.app }));
+  return installParams();
 }
-export async function generateMetadata({ params }: { params: Promise<{ app: string }> }) {
-  return detailMetadata((await params).app);
+export async function generateMetadata({ params }: Params) {
+  return detailMetadata(appForParams(await params));
 }
-export default async function Page({ params }: { params: Promise<{ app: string }> }) {
-  return <DetailPage app={(await params).app} />;
+export default async function Page({ params }: Params) {
+  return <DetailPage app={appForParams(await params)} />;
 }

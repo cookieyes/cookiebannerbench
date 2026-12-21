@@ -1,0 +1,20 @@
+{
+  "name": "@cookiebannerbench/app-c15t-vanilla",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --port 3050 --strictPort",
+    "start": "vite preview --port 3050 --strictPort"
+  },
+  "dependencies": {
+    "@c15t/browser": "3.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

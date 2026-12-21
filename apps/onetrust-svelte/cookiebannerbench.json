@@ -1,0 +1,9 @@
+{
+  "name": "onetrust-svelte",
+  "label": "OneTrust (Svelte)",
+  "vendor": "onetrust",
+  "bannerSelectors": ["#onetrust-banner-sdk", ".ot-sdk-container"],
+  "serviceHosts": ["cdn.cookielaw.org", "onetrust.com"],
+  "tags": ["cdn"],
+  "control": "baseline-svelte"
+}

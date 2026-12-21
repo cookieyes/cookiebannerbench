@@ -1,0 +1,19 @@
+{
+  "name": "@cookiebannerbench/app-enzuzo-nuxt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --port 3086",
+    "start": "PORT=3086 node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "nuxt": "4.7.1",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

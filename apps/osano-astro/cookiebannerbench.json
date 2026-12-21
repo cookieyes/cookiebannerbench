@@ -1,0 +1,9 @@
+{
+  "name": "osano-astro",
+  "label": "Osano (Astro)",
+  "vendor": "osano",
+  "bannerSelectors": [".osano-cm-window__dialog"],
+  "serviceHosts": ["cmp.osano.com"],
+  "tags": ["cdn"],
+  "control": "baseline-astro"
+}

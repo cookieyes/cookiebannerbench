@@ -1,0 +1,8 @@
+{
+  "name": "baseline-tanstackstart",
+  "label": "Baseline (no SDK, TanStack Start)",
+  "vendor": "none",
+  "bannerSelectors": [],
+  "serviceHosts": [],
+  "tags": ["control"]
+}

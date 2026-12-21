@@ -1,0 +1,9 @@
+{
+  "name": "enzuzo-vanilla",
+  "label": "Enzuzo (Vanilla JS)",
+  "vendor": "enzuzo",
+  "bannerSelectors": [".enzuzo-cookiebanner-container"],
+  "serviceHosts": ["app.enzuzo.com"],
+  "tags": ["cdn"],
+  "control": "baseline-vanilla"
+}

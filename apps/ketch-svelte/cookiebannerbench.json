@@ -1,0 +1,9 @@
+{
+  "name": "ketch-svelte",
+  "label": "Ketch (Svelte)",
+  "vendor": "ketch",
+  "bannerSelectors": ["#ketch-banner", "#ketch-modal", ".ketch-fixed"],
+  "serviceHosts": ["global.ketchcdn.com", "cdn.ketchjs.com"],
+  "tags": ["cdn"],
+  "control": "baseline-svelte"
+}

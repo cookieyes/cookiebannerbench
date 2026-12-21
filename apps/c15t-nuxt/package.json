@@ -1,0 +1,20 @@
+{
+  "name": "@cookiebannerbench/app-c15t-nuxt",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev --port 3052",
+    "start": "PORT=3052 node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "@c15t/vue": "3.3.0",
+    "nuxt": "4.7.1",
+    "vue": "3.5.47",
+    "vue-router": "5.7.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

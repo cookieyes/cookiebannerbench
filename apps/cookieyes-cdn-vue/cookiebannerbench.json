@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-cdn-vue",
+  "label": "CookieYes (CDN, Vue)",
+  "vendor": "cookieyes",
+  "bannerSelectors": [".cky-consent-container"],
+  "serviceHosts": ["cdn-cookieyes.com"],
+  "tags": ["cdn"],
+  "control": "baseline-vue"
+}

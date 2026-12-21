@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-cdn-astro",
+  "label": "CookieYes (CDN, Astro)",
+  "vendor": "cookieyes",
+  "bannerSelectors": [".cky-consent-container"],
+  "serviceHosts": ["cdn-cookieyes.com"],
+  "tags": ["cdn"],
+  "control": "baseline-astro"
+}

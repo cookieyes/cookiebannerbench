@@ -1,0 +1,9 @@
+{
+  "name": "enzuzo-astro",
+  "label": "Enzuzo (Astro)",
+  "vendor": "enzuzo",
+  "bannerSelectors": [".enzuzo-cookiebanner-container"],
+  "serviceHosts": ["app.enzuzo.com"],
+  "tags": ["cdn"],
+  "control": "baseline-astro"
+}

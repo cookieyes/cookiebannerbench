@@ -1,0 +1,6 @@
+.vercel
+.env*
+node_modules
+.svelte-kit
+.output
+dist

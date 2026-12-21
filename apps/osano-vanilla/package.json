@@ -1,0 +1,17 @@
+{
+  "name": "@cookiebannerbench/app-osano-vanilla",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --port 3066 --strictPort",
+    "start": "vite preview --port 3066 --strictPort"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}

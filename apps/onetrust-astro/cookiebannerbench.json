@@ -1,0 +1,9 @@
+{
+  "name": "onetrust-astro",
+  "label": "OneTrust (Astro)",
+  "vendor": "onetrust",
+  "bannerSelectors": ["#onetrust-banner-sdk", ".ot-sdk-container"],
+  "serviceHosts": ["cdn.cookielaw.org", "onetrust.com"],
+  "tags": ["cdn"],
+  "control": "baseline-astro"
+}

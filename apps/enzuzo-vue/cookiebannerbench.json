@@ -1,0 +1,9 @@
+{
+  "name": "enzuzo-vue",
+  "label": "Enzuzo (Vue)",
+  "vendor": "enzuzo",
+  "bannerSelectors": [".enzuzo-cookiebanner-container"],
+  "serviceHosts": ["app.enzuzo.com"],
+  "tags": ["cdn"],
+  "control": "baseline-vue"
+}

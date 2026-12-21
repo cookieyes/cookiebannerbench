@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-cdn-tanstackstart",
+  "label": "CookieYes (CDN, TanStack Start)",
+  "vendor": "cookieyes",
+  "bannerSelectors": [".cky-consent-container"],
+  "serviceHosts": ["cdn-cookieyes.com"],
+  "tags": ["cdn"],
+  "control": "baseline-tanstackstart"
+}

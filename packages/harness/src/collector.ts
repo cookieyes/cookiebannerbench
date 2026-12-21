@@ -163,11 +163,22 @@ export async function installCollector(page: Page, selectors: string[]): Promise
       return rect.width > 0 && rect.height > 0;
     };
 
+    /**
+     * `host >>> inner` looks for `inner` inside `host`'s open shadow root, for an
+     * SDK that renders its banner there (c15t's @c15t/browser). A selector
+     * without `>>>` is a plain document query, so every other app is untouched.
+     */
+    const query = (selector: string): Element | null => {
+      const [host, inner] = selector.split(" >>> ");
+      if (host === undefined || inner === undefined) return document.querySelector(selector);
+      return document.querySelector(host)?.shadowRoot?.querySelector(inner) ?? null;
+    };
+
     const findBanner = (): Element | null => {
       for (const selector of bannerSelectors) {
         let element: Element | null = null;
         try {
-          element = document.querySelector(selector);
+          element = query(selector);
         } catch {
           // A malformed selector in an app's config shouldn't abort the others.
           continue;
@@ -331,7 +342,7 @@ export async function installCollector(page: Page, selectors: string[]): Promise
           cancelAnimationFrame(frame);
           return;
         }
-        const banner = state.bannerSelector ? document.querySelector(state.bannerSelector) : null;
+        const banner = state.bannerSelector ? query(state.bannerSelector) : null;
         const clickable = banner
           ? (controlsIn(banner).find(isClickable) ??
             shadowControls(banner).find(isClickable) ??

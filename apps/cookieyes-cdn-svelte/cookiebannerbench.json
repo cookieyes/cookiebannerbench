@@ -1,0 +1,9 @@
+{
+  "name": "cookieyes-cdn-svelte",
+  "label": "CookieYes (CDN, Svelte)",
+  "vendor": "cookieyes",
+  "bannerSelectors": [".cky-consent-container"],
+  "serviceHosts": ["cdn-cookieyes.com"],
+  "tags": ["cdn"],
+  "control": "baseline-svelte"
+}

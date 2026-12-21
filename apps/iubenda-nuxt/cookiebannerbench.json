@@ -1,0 +1,9 @@
+{
+  "name": "iubenda-nuxt",
+  "label": "Iubenda (Nuxt)",
+  "vendor": "iubenda",
+  "bannerSelectors": [".iubenda-cs-content"],
+  "serviceHosts": ["cdn.iubenda.com", "cs.iubenda.com"],
+  "tags": ["cdn"],
+  "control": "baseline-nuxt"
+}

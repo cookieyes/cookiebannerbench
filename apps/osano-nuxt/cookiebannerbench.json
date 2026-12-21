@@ -1,0 +1,9 @@
+{
+  "name": "osano-nuxt",
+  "label": "Osano (Nuxt)",
+  "vendor": "osano",
+  "bannerSelectors": [".osano-cm-window__dialog"],
+  "serviceHosts": ["cmp.osano.com"],
+  "tags": ["cdn"],
+  "control": "baseline-nuxt"
+}

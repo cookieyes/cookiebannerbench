@@ -1,0 +1,9 @@
+{
+  "name": "enzuzo-tanstackstart",
+  "label": "Enzuzo (TanStack Start)",
+  "vendor": "enzuzo",
+  "bannerSelectors": [".enzuzo-cookiebanner-container"],
+  "serviceHosts": ["app.enzuzo.com"],
+  "tags": ["cdn"],
+  "control": "baseline-tanstackstart"
+}

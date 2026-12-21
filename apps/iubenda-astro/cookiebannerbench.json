@@ -1,0 +1,9 @@
+{
+  "name": "iubenda-astro",
+  "label": "Iubenda (Astro)",
+  "vendor": "iubenda",
+  "bannerSelectors": [".iubenda-cs-content"],
+  "serviceHosts": ["cdn.iubenda.com", "cs.iubenda.com"],
+  "tags": ["cdn"],
+  "control": "baseline-astro"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "osano-vanilla",
+  "label": "Osano (Vanilla JS)",
+  "vendor": "osano",
+  "bannerSelectors": [".osano-cm-window__dialog"],
+  "serviceHosts": ["cmp.osano.com"],
+  "tags": ["cdn"],
+  "control": "baseline-vanilla"
+}

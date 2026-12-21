@@ -1,0 +1,22 @@
+{
+  "name": "@cookiebannerbench/app-ketch-sveltekit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite dev --port 3082 --strictPort",
+    "start": "vite preview --port 3082 --strictPort"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-auto": "10.0.0",
+    "@sveltejs/kit": "3.5.2",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "svelte": "5.61.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
